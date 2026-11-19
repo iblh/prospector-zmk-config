@@ -49,8 +49,19 @@ PROSPECTOR_STUDIO_USB=true PROSPECTOR_KEYMAP=touch_modes SKIP_WEST_UPDATE=true \
 PROSPECTOR_PERIPHERAL_SIDE=left bash firmware/docs/prospector-touch/scripts/build-touch-peripherals.sh
 ```
 
-不要把普通右侧构建误当800CPI诊断版：右侧当前还使用历史诊断/校正pipeline，正式无诊断版尚待开发。
-该pipeline和历史命令保存在`local-build/trackball-profile/`以及[历史分析](archive/history/docs/27-current-baseline-and-next-steps.md)。
+右侧日用候选（800CPI / ATT3 / 8ms / 默认顺时针15°；可用`PROSPECTOR_POINT_ANGLE_DEG=25`构建25°对照版；保留旋转余数与间隔积累修复，不含专用 PMW/HCI/ATT 诊断插桩）：
+
+```bash
+bash firmware/docs/prospector-touch/scripts/build-right-daily.sh
+```
+
+例如构建25°候选：
+
+```bash
+PROSPECTOR_POINT_ANGLE_DEG=25 bash firmware/docs/prospector-touch/scripts/build-right-daily.sh
+```
+
+15°输出为`firmware/build/prospector-right-daily.uf2`，其他角度输出为`firmware/build/prospector-right-daily-angle<角度>.uf2`。脚本会显式核验ATT3、8ms、诊断配置关闭及UF2 Bootloader容量；仍需实机验收后才能称为日常稳定版。旧诊断pipeline留在`local-build/trackball-profile/`和[历史分析](archive/history/docs/27-current-baseline-and-next-steps.md)供追溯。
 
 任何交付UF2都必须运行：
 
@@ -76,8 +87,8 @@ python3 firmware/docs/prospector-touch/scripts/package-release.py firmware/docs/
 
 ## 文件保留与清理
 
-- `build/`现在只保留四个UF2、README和`releases/`。以后构建仍会生成缓存，可以在交付文件/证据保存后删除。
-- `.local-artifacts/reports/`保存原始log/ZIP；`.local-artifacts/history/`保存先前归档与历史UF2；
+- `build/`仅保留T5-17 Dongle、左右外设、必要回退UF2、README、校验文件和RC包。生成构建目录可在构建证据保存后删除。
+- `.local-artifacts/reports/`保存原始log/ZIP；`.local-artifacts/history/`保留JSON、日志和压缩证据，已删除其中旧UF2二进制；
   `build-evidence-2026-11-12.tar.gz`保存本轮ELF/map/配置/DTS/生成源。Git忽略这整个本地目录。
 - CMake对象、静态库、host renderer缓存及已生成暂存app已删除，下次构建会重新生成，耗时相应增加。
 - West依赖`zmk/zephyr/modules/optional/`仍保留，避免重新下载；不要因体积大就当作无用内容删除。

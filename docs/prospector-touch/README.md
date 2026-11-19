@@ -9,7 +9,7 @@
 | [DEVELOPMENT.md](DEVELOPMENT.md) | 两个仓库、硬件、固定依赖、构建与测试、文件保留规则 |
 | [STATUS.md](STATUS.md) | 已验证/待验证事项、当前版本、下一步与本轮整理结果 |
 
-当前是v0.1.0-rc1冻结包。用户已确认T5-12刷入后左右均可连接，现有配置不需要因为整理重刷。
+v0.1.0-rc1是冻结快照；左右外设连接已有用户验收。T5-17提供LUOSHU键图、左侧外设重构和右侧25°角色UF2，均需按版本清单分别验收。
 KeyBeacon暂不开发；当前固件未加入实时桌面遥测。
 
 ```text
@@ -23,8 +23,8 @@ prospector-pro/
       artifacts/                    原成功CI证据
       archive/history/              原交接README及01–34历史文档
       archive/reference/            旧参考代码，不能覆盖现有源码
-    build/                          仅当前UF2、一个回退和RC包
-    .local-artifacts/               本地原始日志/压缩证据，Git忽略
+    build/                          T5-17三角色UF2、必要回退和RC包
+    .local-artifacts/               本地日志/压缩证据，Git忽略；历史UF2已清
   module/                           UI、驱动、行为和主机测试
   pcb/                              用户PCB资料
 ```

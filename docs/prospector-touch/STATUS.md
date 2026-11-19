@@ -1,43 +1,34 @@
-# 当前状态 — 2026-11-12
+# 当前状态 — 2026-11-16
 
-## 当前基线
+## 当前设备与候选
 
-v0.1.0-rc1冻结原二进制，不是全面验收的stable。
-Dongle为T5-12-USB / SOURCE A9EA70；左侧正常外设；右侧800CPI/ATT3/8ms/顺时针15°，仍含诊断统计。
-用户已刷入，现有配置无需因目录整理重刷。
+用户已确认左右外设能连接，Dongle触屏和基础模式已工作。T5-17是本地构建候选，不代表实机验收或正式stable；不改BLE配对数据。
 
-| 项目 | 当前证据 |
+| 项目 | 证据与状态 |
 |---|---|
-| 新固件启动、左右连接 | 用户确认全部刷好、没有问题，左右均连接 |
-| USB Studio / KeyPeek | 能连接并收到标准锁提示；解锁后读取全部键位仍待确认 |
-| 旧版触屏、PWM、三布局、设备页确认刷机 | 已有用户实机验收 |
-| T5-12完整UI/休眠/USB切换/长期回归 | 分别待验收，不从旧版结果推定 |
-| r2扫描策略 | 右侧自动连接/断电重连通过，用户报告轨迹球明显改善 |
-| 32位64KB LVGL与native | 本地通过；不等于完整实机验收 |
-| 固定SHA重建 | 与已验收Dongle仅SOURCE/时间11字节不同，config/DTS一致，ELF和UF2检查通过 |
-| 新全矩阵CI | 未运行 |
-| KeyBeacon/实时桌面状态 | 用户要求暂不开发；目前无该功能 |
+| 当前已用基线 | Dongle T5-16 quick-find-caps、右侧日用25°；保留为回退 |
+| T5-17 Dongle | Build PASS；LUOSHU导航层、指定箭头重排、FN移除WIN/GAME快捷切换、保留双手home-row mods；UF2范围核验通过；未刷实机 |
+| T5-17 左侧 | Build PASS；新生成左侧外设UF2；与先前link-test固件字节相同；未单独实机刷写验收 |
+| T5-17 右侧 | 复用T5-16已构建的25°UF2；800CPI / ATT3 / 8ms / 顺时针25°；范围核验通过 |
+| 输入模式切换 | MAC/WIN/GAME可从触屏设备页选择；FN只保留MAC快捷入口 |
+| Home-row mods | 保留Command/Shift在home row；使用双手位置限制、280ms tapping term、175ms quick-tap、250ms prior-idle。静态键图断言通过；实机延迟和误触待测 |
+| LUOSHU显示 | 物理键图名LUOSHU，状态栏缩写LUO。方向：原COPY→上，原UP→下，原DOWN→左，原RIGHT保持在下的右侧；COPY移到原LEFT位置 |
+| 输入模式与设备页测试 | `test_input_modes.py`、`test_device_service.py`在Docker builder中均PASS；macOS本机C harness仍因Xcode license未接受而无法编译，未代用户接受 |
+| USB Studio | 先前有USB连接/锁提示验收；T5-17需重新确认布局名、解锁及查看 |
+| KeyBeacon / 桌面遥测 | 暂不开发 |
 
-[RC1清单与本地重现记录](releases/v0.1.0-rc1/README.md)。锁提示的处理在[使用指南](USER-GUIDE.md#studio--keypeek查看键位)。
+## 接下来验收
 
-## 下一步
+1. 先刷Dongle T5-17；确认屏幕、左右连接、Studio布局查看和触屏输入模式选择正常。
+2. 试LUOSHU四向和COPY，FN Caps/背光/音量/媒体，以及FN+右外SCROLL。
+3. 重点用真实打字测试AOEUHTNS：连续输入、停顿后首字、单手连按、跨手组合Command/Shift；记录字母延迟和误触修饰键情况。
+4. 若Dongle验收通过，再决定是否刷左侧；左侧镜像文件与旧link-test字节一致。右侧T5-17与现用25°固件完全相同，无需仅为改名重刷。
+5. 进行鼠标左/右键、拖拽、纵/横向滚动和断电重连回归。Build PASS、BLE连接、HID和长期稳定分别记录。
 
-1. 保持网页连接，在DEVICE点USB EDITOR / UNLOCK，确认可读取九层键位，不编辑/重排层。
-2. 覆盖双侧分别断电重连、完整快捷键、鼠标点击/滚动/拖拽、长时间输入。
-3. 回归T5-12五分钟休眠/触摸唤醒、macOS/Windows USB切换与主机睡眠唤醒。
-4. 将右侧方向/位移累计/8ms逻辑与诊断统计分离，单变量比较后再准备stable。
-5. 暂不调整CPI/ATT/报告间隔，不加入KeyBeacon实验。
+## 仓库清理
 
-## 本轮目录整理
+- `firmware/build/`保留T5-17三份固件、当前Dongle回退、RC1包及说明；右侧T5-17与先前25°镜像SHA相同，未留重复副本；生成配置和编译缓存已删除。
+- `.local-artifacts/history/`中的历史UF2二进制已移除，日志、JSON及压缩构建证据保留；CI #39911723815的原始基准包不动。
+- `__pycache__`与`.DS_Store`已删除。两个仓库的已有未提交源码改动均保留，未reset、未提交。
 
-- 删除工作区`prospector-pro-handoff`快捷链接；真实文档仍在`firmware/docs/prospector-touch/`。
-- 日常文档收敛为README、USER-GUIDE、DEVELOPMENT、STATUS；01–34原文和旧参考材料移入历史归档。
-- `build/`约618MiB收敛为约3.5MiB，只留四份UF2和RC包；固件/RC包SHA不变。
-- 删除17个剩余生成目录，逻辑大小442452718B；先保存7797份必要证据，压缩49445090B。
-  本轮净回收约374.8MiB；原始日志184份保留并核对，开发依赖保留。
-- 旧归档/原始日志统一到`.local-artifacts/`，这些是本地证据而非日常阅读文档。
-- 本轮不修改固件运行时代码，不刷写硬件、不改配对；原有`firmwares/.gitignore`的本地删除保持原状。
-
-[本轮机器收据](archive/history/cleanup-2026-11-12-final.json) ·
-[原交接历史](archive/history/README.md) ·
-[KeyBeacon研究归档，仅供以后参考](archive/history/docs/33-keybeacon-assessment.md)。
+[版本清单](releases/T5-17/README.md) · [使用指南](USER-GUIDE.md) · [开发指南](DEVELOPMENT.md)
