@@ -30,9 +30,20 @@ PROSPECTOR_STUDIO_USB=true PROSPECTOR_KEYMAP=touch_modes SKIP_WEST_UPDATE=true b
 
 [![.github/workflows/build.yml](https://github.com/iblh/prospector-zmk-config/actions/workflows/build.yml/badge.svg)](https://github.com/iblh/prospector-zmk-config/actions/workflows/build.yml)
 
+## Supported keyboard targets
+
+This repository maintains firmware configurations for the supported keyboards. Keyboard models are configuration/build targets, not permanent branches; shared Prospector screen behavior is maintained in the separate [Prospector ZMK module](https://github.com/iblh/prospector-zmk-module).
+
+| Keyboard target | Configuration and build |
+|---|---|
+| Charybdis Mini | `config/charybdis/`, `build.yaml`, and [Prospector Touch documentation](docs/prospector-touch/README.md) |
+| TOTEM Choc V2 | [`config/keyboards/totem-v2/totem.keymap`](config/keyboards/totem-v2/totem.keymap), built by [`build-totem-v2.yml`](.github/workflows/build-totem-v2.yml); see the [TOTEM V2 guide](docs/keyboards/totem-v2.md) |
+
+`main` is the integration branch for reviewed support. The T5-17 touch firmware remains on `candidate/t5-17` until its hardware acceptance is complete. Short-lived `feat/<topic>` branches are used for changes.
+
 ## Intro
 
-This repository offers pre-configured ZMK firmware. It's designed for the [Wireless Charybdis keyboards](https://github.com/280Zo/charybdis-wireless-mini-3x6-build-guide?tab=readme-ov-file), but is easily adaptable to other platforms. It supports the latest stable ZMK release (v0.4.1) with full Bluetooth/USB split and dongle build support (including Prospector dongles with displays), and uses the latest input listeners and processors for responsive pointer and scroll behavior.
+The Charybdis Mini configuration is based on the [Wireless Charybdis keyboard](https://github.com/280Zo/charybdis-wireless-mini-3x6-build-guide?tab=readme-ov-file). The TOTEM V2 configuration uses the upstream [GEIGEIGEIST TOTEM split shield](https://github.com/GEIGEIGEIST/zmk-config-totem). Build workflows keep their board-specific dependencies separate while publishing named artifacts from the same integration branch.
 
 ## Overview & Usage
 
