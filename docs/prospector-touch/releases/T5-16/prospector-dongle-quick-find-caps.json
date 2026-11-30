@@ -1,0 +1,31 @@
+{
+  "release": "T5-16",
+  "created_on": "2026-11-16",
+  "role": "Prospector Touch Dongle only; do not flash to either keyboard half",
+  "artifact": "prospector-dongle-quick-find-caps.uf2",
+  "sha256": "3e99484a9ac86223cf9b5ea1d7e48d3b9f09419d36d2c3352b62ea3bcb206493",
+  "build_result": "PASS",
+  "hardware_acceptance": "PENDING",
+  "keymap": "touch_modes",
+  "usb_studio": true,
+  "change": "Caps Lock added to FN layer at left home-row E physical position; visible mode labels shortened to MAC/WIN; MAC/WIN always emit Dvorak letters, including under Command/Ctrl",
+  "command_ctrl_qwerty_mod_morph": false,
+  "home_row_mod_tap_tapping_term_ms": 220,
+  "home_row_mod_tap_quick_tap_ms": 175,
+  "home_row_mod_tap_prior_idle_ms": 150,
+  "layers": {
+    "MAC": 0,
+    "WIN": 1,
+    "GAME": 2,
+    "NUMNAV": 3,
+    "SYM": 4,
+    "FN": 5,
+    "SLOW": 6,
+    "SCROLL": 7
+  },
+  "ram_used_bytes": 223840,
+  "flash_image_end": "0xA4400",
+  "bootloader_limit": "0xAD000",
+  "bootloader_headroom_bytes": 35840,
+  "settings_reset": false
+}

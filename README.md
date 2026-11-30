@@ -1,15 +1,45 @@
+# Prospector Touch Edition / Charybdis firmware
+
+Touch Edition面向 Pro Micro nRF52840（nice!nano v2 兼容）+ Waveshare ST7789V2/CST816T，
+不使用环境光传感器。硬件引脚以 `config/dongle_prospector/dongle_prospector_touch.overlay` 为准。
+
+- [项目入口](docs/prospector-touch/README.md)
+- [使用指南：固件、键位、鼠标、刷写/配对、Studio解锁](docs/prospector-touch/USER-GUIDE.md)
+- [开发指南：硬件、固定依赖、构建和文件清理](docs/prospector-touch/DEVELOPMENT.md)
+- [当前状态与待验收事项](docs/prospector-touch/STATUS.md)
+
+Touch UI支持Classic / Field / Operator，左右滑切布局，下滑亮度，上滑设备页。
+2026-11-12用户确认T5-12已刷入、没有问题、左右均连接；USB Studio服务响应，网页提示锁定时在设备页解锁。
+长时间使用、完整快捷键、USB切换及新版休眠回归单独验收。当前三份UF2冻结为RC1，不要求因整理重新刷写。
+右侧保持800CPI / ATT3 / 8ms，仍含诊断；正式stable之前再收敛。仓库固定依赖，无KeyBeacon实验改动。
+
+此仓库负责键盘配置、硬件适配和构建；Prospector 屏幕 UI/行为在独立的
+[module 仓库](https://github.com/iblh/prospector-zmk-module/tree/candidate/t5-17)。
+工作区以 `firmware/`、`module/` 两个 sibling clone 组织。原 QWERTY 键位仍保留。
+
+```bash
+# 从两个 clone 的共同父目录运行，只编译 Touch Dongle
+PROSPECTOR_STUDIO_USB=true PROSPECTOR_KEYMAP=touch_modes SKIP_WEST_UPDATE=true bash firmware/docs/prospector-touch/scripts/build-touch-only.sh
+```
+
+首次获取West依赖时省略`SKIP_WEST_UPDATE=true`。单目标构建不运行全矩阵。
+
+以下为上游通用说明；其中 QWERTY 布局、传感器和蓝牙主机配置不代表本 Touch 模式配置。
+
+---
+
 [![.github/workflows/build.yml](https://github.com/iblh/prospector-zmk-config/actions/workflows/build.yml/badge.svg)](https://github.com/iblh/prospector-zmk-config/actions/workflows/build.yml)
 
-# Prospector ZMK configurations
+## Supported keyboard targets
 
-This repository maintains firmware build configurations for the keyboards currently supported by this setup. Keyboard-specific keymaps and build workflows live together where practical; shared Prospector screen behavior is maintained in the separate [Prospector ZMK module](https://github.com/iblh/prospector-zmk-module).
+This repository maintains firmware configurations for the supported keyboards. Keyboard models are configuration/build targets, not permanent branches; shared Prospector screen behavior is maintained in the separate [Prospector ZMK module](https://github.com/iblh/prospector-zmk-module).
 
 | Keyboard target | Configuration and build |
 |---|---|
 | Charybdis Mini | `config/charybdis/`, `build.yaml`, and [Prospector Touch documentation](docs/prospector-touch/README.md) |
 | TOTEM Choc V2 | [`config/keyboards/totem-v2/totem.keymap`](config/keyboards/totem-v2/totem.keymap), built by [`build-totem-v2.yml`](.github/workflows/build-totem-v2.yml); see the [TOTEM V2 guide](docs/keyboards/totem-v2.md) |
 
-`main` is the integration branch for reviewed support. Candidate firmware stays on a named `candidate/<target>` branch until its hardware acceptance is complete. Short-lived `feat/<topic>` branches are used for changes; keyboard models are configuration targets, not permanent branches.
+`main` is the integration branch for reviewed support. T5-17 source is integrated here by user decision; its detailed physical acceptance remains tracked in [STATUS](docs/prospector-touch/STATUS.md). Short-lived `feat/<topic>` branches are used for changes.
 
 ## Intro
 
