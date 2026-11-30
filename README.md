@@ -1,6 +1,6 @@
 # Prospector Touch Edition / Charybdis firmware
 
-本分支面向 Pro Micro nRF52840（nice!nano v2 兼容）+ Waveshare ST7789V2/CST816T，
+Touch Edition面向 Pro Micro nRF52840（nice!nano v2 兼容）+ Waveshare ST7789V2/CST816T，
 不使用环境光传感器。硬件引脚以 `config/dongle_prospector/dongle_prospector_touch.overlay` 为准。
 
 - [项目入口](docs/prospector-touch/README.md)
@@ -39,7 +39,7 @@ This repository maintains firmware configurations for the supported keyboards. K
 | Charybdis Mini | `config/charybdis/`, `build.yaml`, and [Prospector Touch documentation](docs/prospector-touch/README.md) |
 | TOTEM Choc V2 | [`config/keyboards/totem-v2/totem.keymap`](config/keyboards/totem-v2/totem.keymap), built by [`build-totem-v2.yml`](.github/workflows/build-totem-v2.yml); see the [TOTEM V2 guide](docs/keyboards/totem-v2.md) |
 
-`main` is the integration branch for reviewed support. The T5-17 touch firmware remains on `candidate/t5-17` until its hardware acceptance is complete. Short-lived `feat/<topic>` branches are used for changes.
+`main` is the integration branch for reviewed support. T5-17 source is integrated here by user decision; its detailed physical acceptance remains tracked in [STATUS](docs/prospector-touch/STATUS.md). Short-lived `feat/<topic>` branches are used for changes.
 
 ## Intro
 

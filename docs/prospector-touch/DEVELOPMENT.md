@@ -2,8 +2,8 @@
 
 ## 源码与边界
 
-工作区为`firmware/`、`module/`两个Git仓库；当前T5-17候选在两仓库的`candidate/t5-17`分支。
-`main`用于合入已审阅、已验收的支持；键盘型号由固件仓库的配置和构建目标表示，不长期保留键盘专属分支。当前正式支持Charybdis Mini和TOTEM V2。T5-17仍需实机验收后才能并入`main`。
+工作区为`firmware/`、`module/`两个Git仓库；`module`的T5-17协作分支为`candidate/t5-17`。
+`main`用于整合支持；键盘型号由固件仓库的配置和构建目标表示，不长期保留键盘专属分支。用户确认Charybdis Mini和TOTEM V2固件可用，并决定将T5-17固件源码并入firmware `main`。T5-17的按键、触屏和长时间使用验收仍单独记录，不能据此宣称stable。
 固件仓库为[`iblh/prospector-zmk-config`](https://github.com/iblh/prospector-zmk-config)，负责键盘配置、硬件overlay/conf、依赖与构建；[`iblh/prospector-zmk-module`](https://github.com/iblh/prospector-zmk-module)负责Prospector UI、亮度、行为、扫描策略和测试。
 `pcb/`是用户硬件资料。文档和`archive/reference/`不是可覆盖live源码的补丁；不要运行旧apply_patch.py。
 
