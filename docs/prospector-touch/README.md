@@ -34,5 +34,5 @@ prospector-pro/
 历史中的状态/路径对应记录当时，不代表当前固件；当前状态以[STATUS](STATUS.md)和版本清单为准。
 
 [RC1版本清单](releases/v0.1.0-rc1/README.md) ·
-[firmware仓库](https://github.com/iblh/charybdis-wireless-mini-zmk-firmware/tree/feat/touch-no-sensor) ·
-[module仓库](https://github.com/iblh/prospector-zmk-module/tree/feat/touch-no-sensor)
+[firmware仓库](https://github.com/iblh/prospector-zmk-config/tree/candidate/t5-17) ·
+[module仓库](https://github.com/iblh/prospector-zmk-module/tree/candidate/t5-17)

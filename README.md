@@ -13,8 +13,8 @@ Touch UI支持Classic / Field / Operator，左右滑切布局，下滑亮度，�
 长时间使用、完整快捷键、USB切换及新版休眠回归单独验收。当前三份UF2冻结为RC1，不要求因整理重新刷写。
 右侧保持800CPI / ATT3 / 8ms，仍含诊断；正式stable之前再收敛。仓库固定依赖，无KeyBeacon实验改动。
 
-此仓库负责硬件、键位和构建；UI/行为在独立的
-[module 仓库](https://github.com/iblh/prospector-zmk-module/tree/feat/touch-no-sensor)。
+此仓库负责键盘配置、硬件适配和构建；Prospector 屏幕 UI/行为在独立的
+[module 仓库](https://github.com/iblh/prospector-zmk-module/tree/candidate/t5-17)。
 工作区以 `firmware/`、`module/` 两个 sibling clone 组织。原 QWERTY 键位仍保留。
 
 ```bash
@@ -28,7 +28,7 @@ PROSPECTOR_STUDIO_USB=true PROSPECTOR_KEYMAP=touch_modes SKIP_WEST_UPDATE=true b
 
 ---
 
-[![.github/workflows/build.yml](https://github.com/280Zo/charybdis-wireless-mini-zmk-firmware/actions/workflows/build.yml/badge.svg)](https://github.com/280Zo/charybdis-wireless-mini-zmk-firmware/actions/workflows/build.yml)
+[![.github/workflows/build.yml](https://github.com/iblh/prospector-zmk-config/actions/workflows/build.yml/badge.svg)](https://github.com/iblh/prospector-zmk-config/actions/workflows/build.yml)
 
 ## Intro
 
