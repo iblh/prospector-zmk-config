@@ -5,13 +5,16 @@ source "$HERE/scripts/workspace.sh"
 WORKSPACE="${1:-$(prospector_workspace "$HERE")}"
 mkdir -p "$WORKSPACE"
 WORKSPACE="$(cd "$WORKSPACE" && pwd)"
-for spec in 'firmware|https://github.com/iblh/prospector-zmk-config.git' 'module|https://github.com/iblh/prospector-zmk-module.git'; do
-  dest="${spec%%|*}"; url="${spec#*|}"
+for spec in 'firmware|https://github.com/iblh/prospector-zmk-config.git|main' 'module|https://github.com/iblh/prospector-zmk-module.git|candidate/t5-17'; do
+  dest="${spec%%|*}"
+  rest="${spec#*|}"
+  url="${rest%%|*}"
+  branch="${rest##*|}"
   if [ -e "$WORKSPACE/$dest" ]; then
     echo "SKIP: $WORKSPACE/$dest already exists; will not overwrite or reset"
   else
-    echo "Cloning $url (candidate/t5-17) -> $WORKSPACE/$dest"
-    git clone --branch candidate/t5-17 --single-branch "$url" "$WORKSPACE/$dest"
+    echo "Cloning $url ($branch) -> $WORKSPACE/$dest"
+    git clone --branch "$branch" --single-branch "$url" "$WORKSPACE/$dest"
   fi
 done
 if [ ! -e "$WORKSPACE/AGENTS.md" ]; then
