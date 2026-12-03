@@ -13,6 +13,17 @@ KeyBeacon lets the desktop app show the active layer, modifiers, split connectiv
 
 Only the physical LEFT image includes KeyBeacon because it is the split central. Flash **TOTEM_Dvorak_LEFT_KEYBEACON.uf2** to the left half and the standard **TOTEM_Dvorak_RIGHT.uf2** to the right half. The optional settings-reset image also remains KeyBeacon-free. The desktop app needs Bluetooth permission from the operating system.
 
+## TOTEM V2 + Prospector Touch / Prospector 触屏 Dongle
+
+The Prospector build uses the nice!nano-compatible Touch dongle as the ZMK central. Both TOTEM halves are built as BLE peripherals, and the dongle runs the TOTEM Dvorak keymap plus the Prospector Touch UI. Use these files together:
+
+- **TOTEM_Dvorak_Prospector_DONGLE.uf2**: Prospector Touch dongle central; nice!nano-compatible board.
+- **TOTEM_Dvorak_Prospector_LEFT.uf2** and **TOTEM_Dvorak_Prospector_RIGHT.uf2**: physical TOTEM halves; both are BLE peripherals.
+- **TOTEM_XIAO_SETTINGS_RESET.uf2**: XIAO reset image for the two TOTEM halves.
+- **TOTEM_PROSPECTOR_SETTINGS_RESET.uf2**: nice!nano reset image for the Prospector dongle.
+
+This is a separate radio topology from the standalone TOTEM build above. Switching the current TOTEM and Prospector from their existing central/peripheral pairings may require clearing stored BLE bonds on all three devices. Settings reset erases saved BLE bonds and user settings; use the reset images only when intentionally switching the pairing setup or when stale bonds prevent pairing. After any reset, flash the three normal Prospector images again. Power the dongle first, then the left half, then the right half so the status widget assigns halves in order.
+
 ## IMPORTANT: firmware side reversal diagnosis / 左右刷反诊断
 
 Physical left row reported as `L R C G (silent)` and physical right as `Y P . , '` closely matches the exact **reversed halves** pattern. The old keymap source itself already contained the correct Dvorak base layer. This V2 release clarifies firmware names and adds reset support; it does NOT secretly remap scan columns to compensate for accidentally reversed firmware.
@@ -52,7 +63,7 @@ If *every physical left key in the same column* remains silent AFTER using corre
 
 Keymap source: [`config/keyboards/totem-v2/totem.keymap`](../../config/keyboards/totem-v2/totem.keymap)
 
-Build workflow: [`.github/workflows/build-totem-v2.yml`](../../.github/workflows/build-totem-v2.yml). It pins ZMK and `zmk-keybeacon` for a reproducible TOTEM-only build.
+Build workflow: [`.github/workflows/build-totem-v2.yml`](../../.github/workflows/build-totem-v2.yml). It pins ZMK, `zmk-keybeacon`, and the Prospector module for reproducible TOTEM and TOTEM + Prospector builds.
 
 Official shield: https://github.com/GEIGEIGEIST/zmk-config-totem
 Choc V2 PCB: https://github.com/vinivicici/totem_chv2
