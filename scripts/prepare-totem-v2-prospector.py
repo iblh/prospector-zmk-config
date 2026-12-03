@@ -94,7 +94,7 @@ SHIELD_KCONFIG = """config SHIELD_TOTEM_DONGLE
 SHIELD_DEFCONFIG = """if SHIELD_TOTEM_DONGLE
 
 config ZMK_KEYBOARD_NAME
-    default "TOTEM Prospector"
+    default "TOTEM Pro"
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
