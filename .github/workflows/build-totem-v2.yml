@@ -118,8 +118,8 @@ jobs:
           west build -p always -s zmk/app -b nice_nano//zmk -d build-prospector-dongle -- \
             -DSHIELD="totem_dongle prospector_adapter" \
             -DZMK_CONFIG="$CONFIG_DIR" \
-            -DEXTRA_CONF_FILE="$CONFIG_DIR/dongle_prospector_common.conf;$CONFIG_DIR/dongle_prospector_layout_operator.conf;$CONFIG_DIR/dongle_prospector_no_sensor.conf;$CONFIG_DIR/dongle_prospector_touch.conf;$CONFIG_DIR/totem_dongle_prospector.conf" \
-            -DEXTRA_DTC_OVERLAY_FILE="$CONFIG_DIR/dongle_prospector_no_sensor.overlay;$CONFIG_DIR/dongle_prospector_touch.overlay" \
+            -DEXTRA_CONF_FILE="$CONFIG_DIR/dongle_prospector/dongle_prospector_common.conf;$CONFIG_DIR/dongle_prospector_layouts/dongle_prospector_layout_operator.conf;$CONFIG_DIR/dongle_prospector/dongle_prospector_no_sensor.conf;$CONFIG_DIR/dongle_prospector/dongle_prospector_touch.conf;$CONFIG_DIR/totem_dongle_prospector.conf" \
+            -DEXTRA_DTC_OVERLAY_FILE="$CONFIG_DIR/dongle_prospector/dongle_prospector_no_sensor.overlay;$CONFIG_DIR/dongle_prospector/dongle_prospector_touch.overlay" \
             -DSNIPPET=studio-rpc-usb-uart
           test -s build-prospector-dongle/zephyr/zmk.uf2
           grep -qx 'CONFIG_ZMK_SPLIT_ROLE_CENTRAL=y' build-prospector-dongle/zephyr/.config
