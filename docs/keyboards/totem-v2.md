@@ -1,11 +1,28 @@
 # TOTEM V2 · Dvorak firmware / 刷写说明
 
-This is a USB/BLE XIAO nRF52840 split ZMK firmware build for the 38-key TOTEM Choc V2 (vinivicici fork). It uses the original GEIGEIGEIST TOTEM split shield and a 38-key US Dvorak keymap.
+This is a USB/BLE XIAO nRF52840 split ZMK firmware build for the 38-key TOTEM Choc V2 (vinivicici fork). It uses the original GEIGEIGEIST TOTEM split shield, a 38-key US Dvorak keymap, and KeyBeacon telemetry on the left/central half.
 
 ## Files
-- **TOTEM_Dvorak_LEFT.uf2**: the physical LEFT half, ZMK central; connect this half to a Mac over USB or BLE.
+- **TOTEM_Dvorak_LEFT_KEYBEACON.uf2**: the physical LEFT half, ZMK central and KeyBeacon-enabled; connect this half to a Mac over USB or BLE.
 - **TOTEM_Dvorak_RIGHT.uf2**: the physical RIGHT half, ZMK peripheral; communicates with the left over BLE.
 - **TOTEM_XIAO_SETTINGS_RESET.uf2**: optional pairing-settings reset image. Flash to BOTH halves ONLY when stored BLE bonds cause split pairing problems, then flash LEFT and RIGHT again.
+
+## KeyBeacon / 桌面蓝牙状态
+
+KeyBeacon lets the desktop app show the active layer, modifiers, split connectivity, battery for both halves, active profile, and host BLE-link status. It uses the keyboard's existing host BLE connection; pair the keyboard normally in ZMK, then connect the desktop app. The app does not need a separate keyboard pairing.
+
+Only the physical LEFT image includes KeyBeacon because it is the split central. Flash **TOTEM_Dvorak_LEFT_KEYBEACON.uf2** to the left half and the standard **TOTEM_Dvorak_RIGHT.uf2** to the right half. The optional settings-reset image also remains KeyBeacon-free. The desktop app needs Bluetooth permission from the operating system.
+
+## TOTEM V2 + Prospector Touch / Prospector 触屏 Dongle
+
+The Prospector build uses the nice!nano-compatible Touch dongle as the ZMK central. Both TOTEM halves are built as BLE peripherals, and the dongle runs the TOTEM Dvorak keymap plus the Prospector Touch UI. Use these files together:
+
+- **TOTEM_Dvorak_Prospector_DONGLE.uf2**: Prospector Touch dongle central; nice!nano-compatible board.
+- **TOTEM_Dvorak_Prospector_LEFT.uf2** and **TOTEM_Dvorak_Prospector_RIGHT.uf2**: physical TOTEM halves; both are BLE peripherals.
+- **TOTEM_XIAO_SETTINGS_RESET.uf2**: XIAO reset image for the two TOTEM halves.
+- **TOTEM_PROSPECTOR_SETTINGS_RESET.uf2**: nice!nano reset image for the Prospector dongle.
+
+This is a separate radio topology from the standalone TOTEM build above. Switching the current TOTEM and Prospector from their existing central/peripheral pairings may require clearing stored BLE bonds on all three devices. Settings reset erases saved BLE bonds and user settings; use the reset images only when intentionally switching the pairing setup or when stale bonds prevent pairing. After any reset, flash the three normal Prospector images again. Power the dongle first, then the left half, then the right half so the status widget assigns halves in order.
 
 ## IMPORTANT: firmware side reversal diagnosis / 左右刷反诊断
 
@@ -24,7 +41,7 @@ LEFT:   '  ,  .  P  Y       RIGHT: F  G  C  R  L
 
 1. Disconnect batteries if unsure of power/polarity. Use a USB-C DATA cable.
 2. macOS input source: **U.S.** (QWERTY HID interpretation), **NOT** macOS Dvorak.
-3. Unplug the physical right half. Double-tap the **onboard XIAO RESET** on physical **LEFT** so the UF2 drive (often `XIAO-SENSE`) appears. Copy **TOTEM_Dvorak_LEFT.uf2**. The disk disappears after completion.
+3. Unplug the physical right half. Double-tap the **onboard XIAO RESET** on physical **LEFT** so the UF2 drive (often `XIAO-SENSE`) appears. Copy **TOTEM_Dvorak_LEFT_KEYBEACON.uf2**. The disk disappears after completion.
 4. Unplug physical left. Double-tap onboard XIAO RESET on physical **RIGHT**, copy **TOTEM_Dvorak_RIGHT.uf2**.
 5. Test physical LEFT alone over USB. It must type; physical RIGHT alone cannot type as it is a peripheral.
 6. Connect physical LEFT by USB; power physical RIGHT independently using battery or USB. Both should type through LEFT.
@@ -33,7 +50,7 @@ LEFT:   '  ,  .  P  Y       RIGHT: F  G  C  R  L
 
 Swapping between central and peripheral roles often leaves incompatible previously stored BLE bonds.
 1. Flash **TOTEM_XIAO_SETTINGS_RESET.uf2** to each physical half, ONE AT A TIME.
-2. Flash **TOTEM_Dvorak_LEFT.uf2** to the physical left.
+2. Flash **TOTEM_Dvorak_LEFT_KEYBEACON.uf2** to the physical left.
 3. Flash **TOTEM_Dvorak_RIGHT.uf2** to the physical right.
 4. Restart both sides together. If Mac BLE pairing was previously used, forget the old device entry and pair again.
 Settings reset erases BT profiles and saved settings; it is optional if both halves already communicate.
@@ -46,7 +63,7 @@ If *every physical left key in the same column* remains silent AFTER using corre
 
 Keymap source: [`config/keyboards/totem-v2/totem.keymap`](../../config/keyboards/totem-v2/totem.keymap)
 
-Build workflow: [`.github/workflows/build-totem-v2.yml`](../../.github/workflows/build-totem-v2.yml)
+Build workflow: [`.github/workflows/build-totem-v2.yml`](../../.github/workflows/build-totem-v2.yml). It pins ZMK, `zmk-keybeacon`, and the Prospector module for reproducible TOTEM and TOTEM + Prospector builds.
 
 Official shield: https://github.com/GEIGEIGEIST/zmk-config-totem
 Choc V2 PCB: https://github.com/vinivicici/totem_chv2

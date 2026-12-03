@@ -37,7 +37,7 @@ This repository maintains firmware configurations for the supported keyboards. K
 | Keyboard target | Configuration and build |
 |---|---|
 | Charybdis Mini | `config/charybdis/`, `build.yaml`, and [Prospector Touch documentation](docs/prospector-touch/README.md) |
-| TOTEM Choc V2 | [`config/keyboards/totem-v2/totem.keymap`](config/keyboards/totem-v2/totem.keymap), built by [`build-totem-v2.yml`](.github/workflows/build-totem-v2.yml); see the [TOTEM V2 guide](docs/keyboards/totem-v2.md) |
+| TOTEM Choc V2 | [`config/keyboards/totem-v2/totem.keymap`](config/keyboards/totem-v2/totem.keymap), including an optional build artifact with KeyBeacon enabled on its left/central half; see the [TOTEM V2 guide](docs/keyboards/totem-v2.md) |
 
 `main` is the integration branch for reviewed support. T5-17 source is integrated here by user decision; its detailed physical acceptance remains tracked in [STATUS](docs/prospector-touch/STATUS.md). Short-lived `feat/<topic>` branches are used for changes.
 
